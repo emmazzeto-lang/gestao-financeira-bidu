@@ -427,3 +427,7 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+GestaoFinanceira.Api/Armazenamento/
+# Cópias de segurança geradas por scripts/backup.sh
+backups/

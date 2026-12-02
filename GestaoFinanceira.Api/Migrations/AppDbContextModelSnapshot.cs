@@ -65,7 +65,25 @@ namespace GestaoFinanceira.Api.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime?>("AutorizadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("AutorizadoPorId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("Competencia")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("ComprovadaPeloExtrato")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("ContaBancariaId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("CriadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("CriadoPorId")
                         .HasColumnType("integer");
 
                     b.Property<DateTime>("DataPagamento")
@@ -76,6 +94,20 @@ namespace GestaoFinanceira.Api.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("FormaPagamento")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<int?>("FornecedorId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("JustificativaExcesso")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int?>("MetaId")
+                        .HasColumnType("integer");
+
                     b.Property<int>("PlanoTrabalhoId")
                         .HasColumnType("integer");
 
@@ -85,11 +117,201 @@ namespace GestaoFinanceira.Api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AutorizadoPorId");
+
                     b.HasIndex("ContaBancariaId");
+
+                    b.HasIndex("CriadoPorId");
+
+                    b.HasIndex("FornecedorId");
+
+                    b.HasIndex("MetaId");
 
                     b.HasIndex("PlanoTrabalhoId");
 
                     b.ToTable("Despesas");
+                });
+
+            modelBuilder.Entity("GestaoFinanceira.Api.Models.Documento", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DataEnvio")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("DespesaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("NomeArquivo")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("NomeOriginal")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Numero")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<long>("Tamanho")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("TipoConteudo")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DespesaId");
+
+                    b.ToTable("Documentos");
+                });
+
+            modelBuilder.Entity("GestaoFinanceira.Api.Models.FonteRecurso", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nome")
+                        .IsUnique();
+
+                    b.ToTable("FontesRecurso");
+                });
+
+            modelBuilder.Entity("GestaoFinanceira.Api.Models.Fornecedor", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("CpfCnpj")
+                        .IsRequired()
+                        .HasMaxLength(18)
+                        .HasColumnType("character varying(18)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CpfCnpj")
+                        .IsUnique();
+
+                    b.ToTable("Fornecedores");
+                });
+
+            modelBuilder.Entity("GestaoFinanceira.Api.Models.Meta", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<int>("FonteRecursoId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PlanoTrabalhoId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("ValorPrevisto")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FonteRecursoId");
+
+                    b.HasIndex("PlanoTrabalhoId");
+
+                    b.ToTable("Metas");
+                });
+
+            modelBuilder.Entity("GestaoFinanceira.Api.Models.MovimentoExtrato", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ContaBancariaId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<int?>("DespesaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("IdBanco")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int?>("ReceitaId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Valor")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DespesaId")
+                        .IsUnique();
+
+                    b.HasIndex("ReceitaId")
+                        .IsUnique();
+
+                    b.HasIndex("ContaBancariaId", "IdBanco")
+                        .IsUnique();
+
+                    b.ToTable("MovimentosExtrato");
                 });
 
             modelBuilder.Entity("GestaoFinanceira.Api.Models.Parceria", b =>
@@ -136,6 +358,9 @@ namespace GestaoFinanceira.Api.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime?>("DataValidacao")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("Descricao")
                         .IsRequired()
                         .HasMaxLength(250)
@@ -143,6 +368,9 @@ namespace GestaoFinanceira.Api.Migrations
 
                     b.Property<int>("ParceriaId")
                         .HasColumnType("integer");
+
+                    b.Property<bool>("Validado")
+                        .HasColumnType("boolean");
 
                     b.Property<decimal>("ValorAprovado")
                         .HasPrecision(18, 2)
@@ -166,6 +394,12 @@ namespace GestaoFinanceira.Api.Migrations
                     b.Property<int>("ContaBancariaId")
                         .HasColumnType("integer");
 
+                    b.Property<DateTime?>("CriadoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("CriadoPorId")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("DataRecebimento")
                         .HasColumnType("timestamp with time zone");
 
@@ -173,6 +407,9 @@ namespace GestaoFinanceira.Api.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
+
+                    b.Property<int?>("FonteRecursoId")
+                        .HasColumnType("integer");
 
                     b.Property<int>("PlanoTrabalhoId")
                         .HasColumnType("integer");
@@ -185,18 +422,80 @@ namespace GestaoFinanceira.Api.Migrations
 
                     b.HasIndex("ContaBancariaId");
 
+                    b.HasIndex("CriadoPorId");
+
+                    b.HasIndex("FonteRecursoId");
+
                     b.HasIndex("PlanoTrabalhoId");
 
                     b.ToTable("Receitas");
                 });
 
+            modelBuilder.Entity("GestaoFinanceira.Api.Models.Usuario", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Perfil")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("SenhaHash")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("Usuarios");
+                });
+
             modelBuilder.Entity("GestaoFinanceira.Api.Models.Despesa", b =>
                 {
+                    b.HasOne("GestaoFinanceira.Api.Models.Usuario", "AutorizadoPor")
+                        .WithMany()
+                        .HasForeignKey("AutorizadoPorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("GestaoFinanceira.Api.Models.ContaBancaria", "ContaBancaria")
                         .WithMany()
                         .HasForeignKey("ContaBancariaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("GestaoFinanceira.Api.Models.Usuario", "CriadoPor")
+                        .WithMany()
+                        .HasForeignKey("CriadoPorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("GestaoFinanceira.Api.Models.Fornecedor", "Fornecedor")
+                        .WithMany()
+                        .HasForeignKey("FornecedorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("GestaoFinanceira.Api.Models.Meta", "Meta")
+                        .WithMany()
+                        .HasForeignKey("MetaId");
 
                     b.HasOne("GestaoFinanceira.Api.Models.PlanoTrabalho", "PlanoTrabalho")
                         .WithMany()
@@ -204,9 +503,72 @@ namespace GestaoFinanceira.Api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.Navigation("AutorizadoPor");
+
                     b.Navigation("ContaBancaria");
 
+                    b.Navigation("CriadoPor");
+
+                    b.Navigation("Fornecedor");
+
+                    b.Navigation("Meta");
+
                     b.Navigation("PlanoTrabalho");
+                });
+
+            modelBuilder.Entity("GestaoFinanceira.Api.Models.Documento", b =>
+                {
+                    b.HasOne("GestaoFinanceira.Api.Models.Despesa", "Despesa")
+                        .WithMany()
+                        .HasForeignKey("DespesaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Despesa");
+                });
+
+            modelBuilder.Entity("GestaoFinanceira.Api.Models.Meta", b =>
+                {
+                    b.HasOne("GestaoFinanceira.Api.Models.FonteRecurso", "FonteRecurso")
+                        .WithMany()
+                        .HasForeignKey("FonteRecursoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GestaoFinanceira.Api.Models.PlanoTrabalho", "PlanoTrabalho")
+                        .WithMany("Metas")
+                        .HasForeignKey("PlanoTrabalhoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("FonteRecurso");
+
+                    b.Navigation("PlanoTrabalho");
+                });
+
+            modelBuilder.Entity("GestaoFinanceira.Api.Models.MovimentoExtrato", b =>
+                {
+                    b.HasOne("GestaoFinanceira.Api.Models.ContaBancaria", "ContaBancaria")
+                        .WithMany()
+                        .HasForeignKey("ContaBancariaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GestaoFinanceira.Api.Models.Despesa", "Despesa")
+                        .WithMany()
+                        .HasForeignKey("DespesaId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("GestaoFinanceira.Api.Models.Receita", "Receita")
+                        .WithMany()
+                        .HasForeignKey("ReceitaId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ContaBancaria");
+
+                    b.Navigation("Despesa");
+
+                    b.Navigation("Receita");
                 });
 
             modelBuilder.Entity("GestaoFinanceira.Api.Models.PlanoTrabalho", b =>
@@ -228,6 +590,15 @@ namespace GestaoFinanceira.Api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("GestaoFinanceira.Api.Models.Usuario", "CriadoPor")
+                        .WithMany()
+                        .HasForeignKey("CriadoPorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("GestaoFinanceira.Api.Models.FonteRecurso", "FonteRecurso")
+                        .WithMany()
+                        .HasForeignKey("FonteRecursoId");
+
                     b.HasOne("GestaoFinanceira.Api.Models.PlanoTrabalho", "PlanoTrabalho")
                         .WithMany()
                         .HasForeignKey("PlanoTrabalhoId")
@@ -236,7 +607,16 @@ namespace GestaoFinanceira.Api.Migrations
 
                     b.Navigation("ContaBancaria");
 
+                    b.Navigation("CriadoPor");
+
+                    b.Navigation("FonteRecurso");
+
                     b.Navigation("PlanoTrabalho");
+                });
+
+            modelBuilder.Entity("GestaoFinanceira.Api.Models.PlanoTrabalho", b =>
+                {
+                    b.Navigation("Metas");
                 });
 #pragma warning restore 612, 618
         }

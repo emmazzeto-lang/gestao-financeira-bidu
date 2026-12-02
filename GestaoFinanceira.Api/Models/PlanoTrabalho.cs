@@ -14,6 +14,15 @@ namespace GestaoFinanceira.Api.Models
 
         public decimal ValorAprovado { get; set; }
 
+        // Todo plano nasce sem validação, só a diretoria valida
+
+        public bool Validado { get; set; } = false;
+
+        public DateTime? DataValidacao { get; set; }
+
+        // Um plano tem várias metas (relacionamento 1 para N)
+        public List<Meta> Metas { get; set; } = new();
+
         [Required]
         public int ParceriaId { get; set; }
         
