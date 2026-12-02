@@ -64,7 +64,7 @@ function montarMenu(paginaAtual) {
     <aside class="lateral offcanvas-lg offcanvas-start" tabindex="-1" id="menuLateral" aria-label="Menu principal">
       <div class="offcanvas-body">
         <a class="marca" href="painel.html">
-          <img src="img/logo.svg" width="34" height="29" alt="">
+          <img src="img/logo-simbolo.png" width="44" height="29" alt="">
           <span><small>Fundação Amigos de</small><strong>João Bidu</strong></span>
         </a>
         <nav class="d-flex flex-column">${html}</nav>
